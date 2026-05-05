@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IClientDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO clients (name)
+        VALUES (#{name})
+    </insert>
+
+    <update id="update">
+        UPDATE clients
+        SET name = #{name}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM clients
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="ClientResultMap">
+        SELECT id, name
+        FROM clients
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="ClientResultMap">
+        SELECT id, name
+        FROM clients
+    </select>
+
+    <select id="findByName" resultMap="ClientResultMap">
+        SELECT id, name
+        FROM clients
+        WHERE name LIKE #{name}
+    </select>
+
+    <resultMap id="ClientResultMap" type="com.solvd.itcompany.models.Client">
+        <id     property="id"   column="id"   />
+        <result property="name" column="name" />
+    </resultMap>
+
+</mapper>

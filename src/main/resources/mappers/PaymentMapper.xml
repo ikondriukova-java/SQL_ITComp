@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IPaymentDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO payments (order_id, amount)
+        VALUES (#{orderId}, #{amount})
+    </insert>
+
+    <update id="update">
+        UPDATE payments
+        SET order_id = #{orderId},
+            amount   = #{amount}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM payments
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="PaymentResultMap">
+        SELECT id, order_id, amount
+        FROM payments
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="PaymentResultMap">
+        SELECT id, order_id, amount
+        FROM payments
+    </select>
+
+    <select id="findByOrderId" resultMap="PaymentResultMap">
+        SELECT id, order_id, amount
+        FROM payments
+        WHERE order_id = #{orderId}
+    </select>
+
+    <resultMap id="PaymentResultMap" type="com.solvd.itcompany.models.Payment">
+        <id     property="id"      column="id"       />
+        <result property="orderId" column="order_id" />
+        <result property="amount"  column="amount"   />
+    </resultMap>
+
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IProfileDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO profiles (user_id, phone)
+        VALUES (#{userId}, #{phone})
+    </insert>
+
+    <update id="update">
+        UPDATE profiles
+        SET user_id = #{userId},
+            phone   = #{phone}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM profiles
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="ProfileResultMap">
+        SELECT id, user_id, phone
+        FROM profiles
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="ProfileResultMap">
+        SELECT id, user_id, phone
+        FROM profiles
+    </select>
+
+    <select id="findByUserId" resultMap="ProfileResultMap">
+        SELECT id, user_id, phone
+        FROM profiles
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="findByPhone" resultMap="ProfileResultMap">
+        SELECT id, user_id, phone
+        FROM profiles
+        WHERE phone = #{phone}
+    </select>
+
+    <resultMap id="ProfileResultMap" type="com.solvd.itcompany.models.Profile">
+        <id     property="id"     column="id"      />
+        <result property="userId" column="user_id" />
+        <result property="phone"  column="phone"   />
+    </resultMap>
+
+</mapper>

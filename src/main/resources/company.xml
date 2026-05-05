@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project>
+    <id>1</id>
+    <name>Website Testing</name>
+    <ownerId>1</ownerId>
+
+    <tasks>
+        <task>
+            <id>1</id>
+            <title>Login Test</title>
+            <projectId>1</projectId>
+            <comments>
+                <comment>
+                    <id>1</id>
+                    <taskId>1</taskId>
+                    <userId>1</userId>
+                    <text>Test passed</text>
+                </comment>
+            </comments>
+        </task>
+        <task>
+            <id>2</id>
+            <title>API Test</title>
+            <projectId>1</projectId>
+            <comments>
+                <comment>
+                    <id>2</id>
+                    <taskId>2</taskId>
+                    <userId>2</userId>
+                    <text>Bug found</text>
+                </comment>
+            </comments>
+        </task>
+        <task>
+            <id>3</id>
+            <title>UI Fix</title>
+            <projectId>1</projectId>
+            <comments>
+                <comment>
+                    <id>3</id>
+                    <taskId>3</taskId>
+                    <userId>3</userId>
+                    <text>Fix applied</text>
+                </comment>
+            </comments>
+        </task>
+    </tasks>
+
+</project>

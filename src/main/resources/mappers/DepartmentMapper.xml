@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IDepartmentDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO departments (name)
+        VALUES (#{name})
+    </insert>
+
+    <update id="update">
+        UPDATE departments
+        SET name = #{name}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM departments
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="DepartmentResultMap">
+        SELECT id, name
+        FROM departments
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="DepartmentResultMap">
+        SELECT id, name
+        FROM departments
+    </select>
+
+    <select id="findByName" resultMap="DepartmentResultMap">
+        SELECT id, name
+        FROM departments
+        WHERE name = #{name}
+    </select>
+
+    <select id="findByUserId" resultMap="DepartmentResultMap">
+        SELECT d.id, d.name
+        FROM departments d
+        JOIN user_departments ud ON d.id = ud.department_id
+        WHERE ud.user_id = #{userId}
+    </select>
+
+    <resultMap id="DepartmentResultMap" type="com.solvd.itcompany.models.Department">
+        <id     property="id"   column="id"   />
+        <result property="name" column="name" />
+    </resultMap>
+
+</mapper>

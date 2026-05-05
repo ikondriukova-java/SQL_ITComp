@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IOrderDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orders (client_id, total)
+        VALUES (#{clientId}, #{total})
+    </insert>
+
+    <update id="update">
+        UPDATE orders
+        SET client_id = #{clientId},
+            total     = #{total}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM orders
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="OrderResultMap">
+        SELECT id, client_id, total
+        FROM orders
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="OrderResultMap">
+        SELECT id, client_id, total
+        FROM orders
+    </select>
+
+    <select id="findByClientId" resultMap="OrderResultMap">
+        SELECT id, client_id, total
+        FROM orders
+        WHERE client_id = #{clientId}
+    </select>
+
+    <select id="findByTotalGreaterThan" resultMap="OrderResultMap">
+        SELECT id, client_id, total
+        FROM orders
+        WHERE total > #{amount}
+    </select>
+
+    <resultMap id="OrderResultMap" type="com.solvd.itcompany.models.Order">
+        <id     property="id"       column="id"        />
+        <result property="clientId" column="client_id" />
+        <result property="total"    column="total"     />
+    </resultMap>
+
+</mapper>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.ITaskDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tasks (title, project_id)
+        VALUES (#{title}, #{projectId})
+    </insert>
+
+    <update id="update">
+        UPDATE tasks
+        SET title      = #{title},
+            project_id = #{projectId}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM tasks
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="TaskResultMap">
+        SELECT id, title, project_id
+        FROM tasks
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="TaskResultMap">
+        SELECT id, title, project_id
+        FROM tasks
+    </select>
+
+    <select id="findByProjectId" resultMap="TaskResultMap">
+        SELECT id, title, project_id
+        FROM tasks
+        WHERE project_id = #{projectId}
+    </select>
+
+    <select id="findByTitle" resultMap="TaskResultMap">
+        SELECT id, title, project_id
+        FROM tasks
+        WHERE title LIKE #{title}
+    </select>
+
+    <select id="findAssignedToUser" resultMap="TaskResultMap">
+        SELECT t.id, t.title, t.project_id
+        FROM tasks t
+        JOIN task_assignees ta ON t.id = ta.task_id
+        WHERE ta.user_id = #{userId}
+    </select>
+
+    <resultMap id="TaskResultMap" type="com.solvd.itcompany.models.Task">
+        <id     property="id"        column="id"         />
+        <result property="title"     column="title"      />
+        <result property="projectId" column="project_id" />
+    </resultMap>
+
+</mapper>

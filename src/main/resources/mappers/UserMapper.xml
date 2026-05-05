@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.itcompany.dao.IUserDAO">
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (name, email)
+        VALUES (#{name}, #{email})
+    </insert>
+
+    <update id="update">
+        UPDATE users
+        SET name  = #{name},
+            email = #{email}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM users
+        WHERE id = #{id}
+    </delete>
+
+    <select id="getById" resultMap="UserResultMap">
+        SELECT id, name, email
+        FROM users
+        WHERE id = #{id}
+    </select>
+
+    <select id="getAll" resultMap="UserResultMap">
+        SELECT id, name, email
+        FROM users
+    </select>
+
+    <select id="findByEmail" resultMap="UserResultMap">
+        SELECT id, name, email
+        FROM users
+        WHERE email = #{email}
+    </select>
+
+    <select id="findByName" resultMap="UserResultMap">
+        SELECT id, name, email
+        FROM users
+        WHERE name LIKE #{name}
+    </select>
+
+    <select id="findByDepartmentId" resultMap="UserResultMap">
+        SELECT u.id, u.name, u.email
+        FROM users u
+        JOIN user_departments ud ON u.id = ud.user_id
+        WHERE ud.department_id = #{departmentId}
+    </select>
+
+    <select id="findAssignedToTask" resultMap="UserResultMap">
+        SELECT u.id, u.name, u.email
+        FROM users u
+        JOIN task_assignees ta ON u.id = ta.user_id
+        WHERE ta.task_id = #{taskId}
+    </select>
+
+    <resultMap id="UserResultMap" type="com.solvd.itcompany.models.User">
+        <id     property="id"    column="id"    />
+        <result property="name"  column="name"  />
+        <result property="email" column="email" />
+    </resultMap>
+
+</mapper>

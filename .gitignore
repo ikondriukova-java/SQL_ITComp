@@ -1,0 +1,11 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+.DS_Store
+logs/
+*.log
+user-output.json
